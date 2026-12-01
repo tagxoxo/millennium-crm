@@ -11,7 +11,7 @@ import {
 import { getVaAuthUser, getVaRole } from "@/lib/va-server";
 import { CARD_SECRET_LABEL, parsePaymentCard } from "@/lib/vaPayment";
 import { buildPaymentIntake } from "@/lib/vaPaymentSecret";
-import { parseIntakeAnswers } from "@/lib/vaScript";
+import { newQuoteIntakeLienholderError, parseIntakeAnswers } from "@/lib/vaScript";
 
 export async function POST(request: NextRequest) {
   try {
@@ -59,6 +59,13 @@ export async function POST(request: NextRequest) {
 
     if (email && !email.includes("@")) {
       return NextResponse.json({ error: "Enter a valid email." }, { status: 400 });
+    }
+
+    if (requestType === "new_quote") {
+      const lienholderError = newQuoteIntakeLienholderError(intake);
+      if (lienholderError) {
+        return NextResponse.json({ error: lienholderError }, { status: 400 });
+      }
     }
 
     if (requestType === "payment") {

@@ -9,7 +9,10 @@ import {
   type PaymentCardInput,
 } from "@/lib/vaPayment";
 import {
+  quoteLienholderError,
   VA_POLICY_SCRIPT_ITEMS,
+  VA_QUOTE_LIENHOLDER_DETAILS,
+  VA_QUOTE_LIENHOLDER_QUESTION,
   VA_QUOTE_SCRIPT_ITEMS,
   type VaScriptItem,
   type VaScriptTab,
@@ -358,7 +361,9 @@ function QuoteScript({
   answers: Record<string, string>;
   onAnswer: (key: string, value: string) => void;
 }) {
-  const ready = VA_QUOTE_SCRIPT_ITEMS.every((item) => (answers[item.key] ?? "").trim());
+  const detailsReady = VA_QUOTE_SCRIPT_ITEMS.every((item) => (answers[item.key] ?? "").trim());
+  const hasLienholder = (answers.has_lienholder ?? "").trim() === "Yes";
+  const ready = detailsReady && !quoteLienholderError(answers);
 
   return (
     <div className="space-y-4">
@@ -370,6 +375,25 @@ function QuoteScript({
 
       <Cue>Ask and write down each answer in order:</Cue>
       <AnswerList items={VA_QUOTE_SCRIPT_ITEMS} answers={answers} onAnswer={onAnswer} />
+
+      <div className="rounded-lg border border-amber-400/70 bg-amber-500/10 px-3 py-3 space-y-3">
+        <p className="text-amber-300 text-xs font-bold uppercase tracking-wide">Lienholder</p>
+        <p className="text-amber-100/90 text-xs leading-relaxed">
+          Ask this on every new quote. If they say yes, write the name and the full address.
+        </p>
+        <AnswerList
+          items={[VA_QUOTE_LIENHOLDER_QUESTION]}
+          answers={answers}
+          onAnswer={onAnswer}
+        />
+        {hasLienholder && (
+          <AnswerList
+            items={VA_QUOTE_LIENHOLDER_DETAILS}
+            answers={answers}
+            onAnswer={onAnswer}
+          />
+        )}
+      </div>
 
       {ready && (
         <div className="space-y-3">

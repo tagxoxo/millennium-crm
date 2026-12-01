@@ -23,9 +23,11 @@ import { getInboundTrackerState } from "@/lib/vaInboundOutreach";
 import VaCallScript from "./VaCallScript";
 import {
   answersFromRecord,
+  buildNewQuoteIntake,
+  emptyQuoteAnswers,
   emptyScriptAnswers,
+  quoteLienholderError,
   VA_POLICY_SCRIPT_ITEMS,
-  VA_QUOTE_SCRIPT_ITEMS,
   type VaIntakeAnswer,
   type VaScriptTab,
 } from "@/lib/vaScript";
@@ -99,9 +101,7 @@ export default function VaPortal({
   const [policyAnswers, setPolicyAnswers] = useState(() =>
     emptyScriptAnswers(VA_POLICY_SCRIPT_ITEMS)
   );
-  const [quoteAnswers, setQuoteAnswers] = useState(() =>
-    emptyScriptAnswers(VA_QUOTE_SCRIPT_ITEMS)
-  );
+  const [quoteAnswers, setQuoteAnswers] = useState(() => emptyQuoteAnswers());
   const [policyEmailedOnCall, setPolicyEmailedOnCall] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -121,7 +121,7 @@ export default function VaPortal({
     setPaymentNotes("");
     setPaymentCard(emptyPaymentCard());
     setPolicyAnswers(emptyScriptAnswers(VA_POLICY_SCRIPT_ITEMS));
-    setQuoteAnswers(emptyScriptAnswers(VA_QUOTE_SCRIPT_ITEMS));
+    setQuoteAnswers(emptyQuoteAnswers());
     setPolicyEmailedOnCall(false);
   }
 
@@ -200,7 +200,7 @@ export default function VaPortal({
       return rows;
     }
     if (requestType === "new_quote") {
-      return answersFromRecord(VA_QUOTE_SCRIPT_ITEMS, quoteAnswers);
+      return buildNewQuoteIntake(quoteAnswers);
     }
     return [];
   }
@@ -227,6 +227,14 @@ export default function VaPortal({
       setError("Write what they asked on the Info tab, then submit.");
       setScriptTab("info");
       return;
+    }
+    if (requestType === "new_quote") {
+      const lienholderError = quoteLienholderError(quoteAnswers);
+      if (lienholderError) {
+        setError(lienholderError);
+        setScriptTab("quote");
+        return;
+      }
     }
     setSaving(true);
     setError(null);

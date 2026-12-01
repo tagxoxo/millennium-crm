@@ -21,7 +21,7 @@ function row(label: string, value: string | null | undefined): string {
   const display = value?.trim() ? escapeHtml(value.trim()) : "—";
   return `<tr>
     <td style="padding:8px 12px;color:#6b7280;width:160px;vertical-align:top;">${label}</td>
-    <td style="padding:8px 12px;color:#111827;">${display}</td>
+    <td style="padding:8px 12px;color:#111827;white-space:pre-wrap;">${display}</td>
   </tr>`;
 }
 

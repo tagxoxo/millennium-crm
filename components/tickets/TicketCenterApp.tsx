@@ -10,6 +10,7 @@ import {
   type VaRequest,
   type VaStatus,
 } from "@/lib/va";
+import { isLienholderIntakeLabel, LIENHOLDER_LABEL } from "@/lib/vaScript";
 
 const STATUS_PILL: Record<VaStatus, string> = {
   pending: "bg-yellow-500/15 text-yellow-300 border-yellow-500/40",
@@ -125,10 +126,28 @@ function TicketCard({
         )}
       </dl>
 
-      {ticket.intake && ticket.intake.length > 0 && (
+      {ticket.intake && ticket.intake.some((item) => isLienholderIntakeLabel(item.label)) && (
+        <div className="border border-amber-400/50 bg-amber-500/10 rounded-lg px-3 py-2.5 space-y-1.5">
+          <p className="text-xs text-amber-300 font-bold uppercase tracking-wide">Lienholder</p>
+          {ticket.intake
+            .filter((item) => isLienholderIntakeLabel(item.label))
+            .map((item, index) => (
+              <div key={`${item.label}-${index}`} className="text-sm">
+                {item.label !== LIENHOLDER_LABEL && (
+                  <p className="text-amber-200/70 text-xs">{item.label}</p>
+                )}
+                <p className="text-white whitespace-pre-wrap font-medium">{item.answer}</p>
+              </div>
+            ))}
+        </div>
+      )}
+
+      {ticket.intake && ticket.intake.some((item) => !isLienholderIntakeLabel(item.label)) && (
         <div className="border-t border-navy-lighter pt-3 space-y-1.5">
           <p className="text-xs text-gray-500 uppercase tracking-wide">Call script answers</p>
-          {ticket.intake.map((item, index) => (
+          {ticket.intake
+            .filter((item) => !isLienholderIntakeLabel(item.label))
+            .map((item, index) => (
             <div key={`${item.label}-${index}`} className="text-sm">
               <p className="text-gray-500 text-xs">{item.label}</p>
               <p
