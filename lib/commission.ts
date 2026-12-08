@@ -23,7 +23,7 @@ export const CARRIER_COMMISSION_RATES: Record<Carrier, number> = {
   bruce_messier: 0.05,
   mesa: 0.11,
   acceptance_independent: 0.14,
-  xs_brokers: DEFAULT_COMMISSION_RATE,
+  xs_brokers: 0.14,
 };
 
 export function getCarrierCommissionRate(carrier: Carrier): number {
