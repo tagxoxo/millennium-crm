@@ -37,7 +37,7 @@ alwaysApply: true
 5. **Automations** — toggle cards + create form (templates only; **no auto-send engine yet**)
 
 ## Carriers (DB + UI)
-`trexis`, `progressive`, `gainsco`, `foremost`, `safeco`, `national_general`, `bristol_west`, `geico`, `liberty_mutual_bop`, `liberty_mutual_surety_bond`, `tapco`, `cna`, `bruce_messier`, `mesa`, `acceptance_independent`
+`trexis`, `progressive`, `gainsco`, `foremost`, `safeco`, `safeway`, `national_general`, `bristol_west`, `geico`, `liberty_mutual_bop`, `liberty_mutual_surety_bond`, `tapco`, `cna`, `bruce_messier`, `mesa`, `acceptance_independent`, `xs_brokers`
 - SQL migration: `supabase/add-carriers.sql` if constraint errors on save
 
 ## Not Built Yet

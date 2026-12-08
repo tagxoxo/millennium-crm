@@ -19,6 +19,7 @@ const FILENAME_CARRIER_HINTS: { pattern: RegExp; carrier: Carrier }[] = [
   { pattern: /\bcna\b/i, carrier: "cna" },
   { pattern: /\bmesa\b/i, carrier: "mesa" },
   { pattern: /\bacceptance\b/i, carrier: "acceptance_independent" },
+  { pattern: /\bxs[\s._-]*brokers?\b|\bxsbrokers?\b/i, carrier: "xs_brokers" },
 ];
 
 export function inferCarrierFromFileName(fileName: string): Carrier | null {

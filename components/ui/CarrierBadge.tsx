@@ -19,6 +19,7 @@ const carrierStyles: Record<Carrier, string> = {
   bruce_messier: "bg-amber-500/20 text-amber-400 border-amber-500/40",
   mesa: "bg-rose-500/20 text-rose-400 border-rose-500/40",
   acceptance_independent: "bg-violet-500/20 text-violet-400 border-violet-500/40",
+  xs_brokers: "bg-slate-400/20 text-slate-300 border-slate-400/40",
 };
 
 interface CarrierBadgeProps {

@@ -14,7 +14,8 @@ export type Carrier =
   | "cna"
   | "bruce_messier"
   | "mesa"
-  | "acceptance_independent";
+  | "acceptance_independent"
+  | "xs_brokers";
 
 export type Stage =
   | "upcoming"
@@ -288,6 +289,7 @@ export const CARRIERS: Carrier[] = [
   "bruce_messier",
   "mesa",
   "acceptance_independent",
+  "xs_brokers",
 ];
 
 export const CARRIER_LABELS: Record<Carrier, string> = {
@@ -307,6 +309,7 @@ export const CARRIER_LABELS: Record<Carrier, string> = {
   bruce_messier: "Bruce Messier",
   mesa: "MESA",
   acceptance_independent: "Acceptance Independent",
+  xs_brokers: "XS Brokers",
 };
 
 export const TERM_MONTHS: TermMonths[] = [6, 12];

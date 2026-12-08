@@ -211,11 +211,13 @@ function normalizeCarrier(value: string): string | null {
   if (v.includes("bruce") || v.includes("messier")) return "bruce_messier";
   if (v.includes("mesa")) return "mesa";
   if (v.includes("acceptance")) return "acceptance_independent";
+  if (v.includes("xs broker") || v.replace(/[^a-z]/g, "").includes("xsbroker"))
+    return "xs_brokers";
   const valid = [
     "trexis", "progressive", "gainsco", "foremost", "safeco", "safeway",
     "national_general", "bristol_west", "geico",
     "liberty_mutual_bop", "liberty_mutual_surety_bond",
-    "tapco", "cna", "bruce_messier", "mesa", "acceptance_independent",
+    "tapco", "cna", "bruce_messier", "mesa", "acceptance_independent", "xs_brokers",
   ];
   if (valid.includes(v)) return v;
   return null;

@@ -14,7 +14,8 @@ CREATE TABLE policies (
     'trexis', 'progressive', 'gainsco', 'foremost', 'safeco',
     'national_general', 'bristol_west', 'geico',
     'liberty_mutual_bop', 'liberty_mutual_surety_bond',
-    'tapco', 'cna', 'bruce_messier', 'mesa', 'acceptance_independent'
+    'tapco', 'cna', 'bruce_messier', 'mesa', 'acceptance_independent',
+    'safeway', 'xs_brokers'
   )),
   premium NUMERIC(10, 2) NOT NULL DEFAULT 0,
   effective_date DATE,
@@ -32,7 +33,8 @@ CREATE TABLE policies (
     'trexis', 'progressive', 'gainsco', 'foremost', 'safeco',
     'national_general', 'bristol_west', 'geico',
     'liberty_mutual_bop', 'liberty_mutual_surety_bond',
-    'tapco', 'cna', 'bruce_messier', 'mesa', 'acceptance_independent'
+    'tapco', 'cna', 'bruce_messier', 'mesa', 'acceptance_independent',
+    'safeway', 'xs_brokers'
   )),
   notes TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
